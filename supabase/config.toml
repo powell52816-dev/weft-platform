@@ -1,0 +1,5 @@
+project_id = "ygffqdsbepnpjfhddplm"
+
+[functions.weft-assistant]
+verify_jwt = true
+

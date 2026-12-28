@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#173128" />
+  <meta name="description" content="WEFTLINE connects European fashion buyers with verified apparel suppliers for small orders and fast reorders." />
+  <title>WEFTLINE · Fashion sourcing marketplace</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" />
+  <link rel="stylesheet" href="marketplace.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="marketplace.html"><span>W</span><b>WEFTLINE</b></a>
+      <div class="top-actions"><span id="connection" class="connection">Connecting</span><select id="language" aria-label="Language"><option value="zh">中文</option><option value="de">Deutsch</option><option value="en">English</option></select><button id="signOut" class="text-button hidden" type="button">退出</button></div>
+    </header>
+
+    <main>
+      <section id="authView" class="auth-layout">
+        <div class="intro">
+          <div class="kicker">THE FASHION SUPPLY CHAIN PLATFORM</div>
+          <h1 id="heroHeading">小单起订，快速补货。</h1>
+          <p id="heroIntro">连接欧洲买家与中国服装供应商。按真实需求发布、报价、匹配和跟单。</p>
+          <div class="promise-row"><span id="trust1">01 · 企业资料审核</span><span id="trust2">02 · 供需权限隔离</span><span id="trust3">03 · AI 扩大匹配机会</span></div>
+        </div>
+        <section class="auth-card">
+          <div class="auth-tabs"><button id="loginTab" class="auth-tab active" data-auth-mode="login" type="button">登录</button><button id="registerTab" class="auth-tab" data-auth-mode="register" type="button">申请入驻</button></div>
+          <form id="loginForm" class="auth-form">
+            <h2 id="loginTitle">进入 WEFTLINE</h2><p id="loginIntro">使用已验证并获批的公司邮箱。</p>
+            <label id="emailLabel">公司邮箱<input id="email" type="email" autocomplete="username" required /></label>
+            <label id="passwordLabel">密码<input id="password" type="password" autocomplete="current-password" minlength="8" required /></label>
+            <button id="loginButton" class="primary" type="submit">登录工作区</button><div id="loginError" class="form-error" role="alert"></div>
+          </form>
+          <form id="registerForm" class="auth-form hidden">
+            <h2 id="registerTitle">申请公司账户</h2><p id="registerIntro">验证邮箱并通过企业审核后，发布需求或供应。</p>
+            <div class="role-choice"><label><input type="radio" name="weftRole" value="buyer" checked /><span><b id="buyerChoice">我是欧洲买家</b><small id="buyerDesc">发布需求，查看匹配供应商</small></span></label><label><input type="radio" name="weftRole" value="supplier" /><span><b id="supplierChoice">我是供应商</b><small id="supplierDesc">发布产品、产能并响应需求</small></span></label></div>
+            <label id="companyLabelInput">公司名称<input id="companyName" autocomplete="organization" maxlength="160" required /></label>
+            <label id="contactLabel">联系人<input id="contactName" autocomplete="name" maxlength="120" required /></label>
+            <div class="two-col"><label id="countryLabel">国家 / 地区<input id="country" autocomplete="country-name" required /></label><label id="phoneLabel">联系电话<input id="phone" autocomplete="tel" /></label></div>
+            <label id="registerEmailLabel">公司邮箱<input id="registerEmail" type="email" autocomplete="email" required /></label>
+            <label id="websiteLabel">公司网站（选填）<input id="companyWebsite" type="url" placeholder="https://" /></label>
+            <label id="categoriesLabel">主要品类<input id="categories" placeholder="女装、针织、外套…" /></label>
+            <label id="registerPasswordLabel">设置密码<input id="registerPassword" type="password" minlength="10" autocomplete="new-password" required /></label>
+            <label class="consent"><input id="termsConsent" type="checkbox" required /><span id="consentText">我代表该公司提交资料，同意 WEFTLINE 为审核和平台撮合处理这些信息。</span></label>
+            <button id="registerButton" class="primary" type="submit">提交入驻申请</button><div id="registerError" class="form-error" role="alert"></div>
+          </form>
+          <div id="pendingView" class="pending hidden"><div class="pending-icon">✓</div><h2>申请已收到</h2><p id="pendingMessage">请先验证公司邮箱。WEFTLINE 审核通过后会开放买家或供应商工作区。</p><button class="text-button" type="button" data-pending-signout>退出账户</button></div>
+        </section>
+      </section>
+
+      <section id="workspace" class="hidden">
+        <div class="workspace-heading"><div><div class="kicker">WEFTLINE MARKETPLACE</div><h1 id="hello">供需工作区</h1><p id="companyLabel"></p></div><div class="role-badge" id="roleBadge"></div></div>
+        <section id="pricingAdmin" class="pricing-admin hidden">
+          <div class="pricing-admin-heading"><div><b id="pricingAdminTitle">平台定价与成交激励</b><p id="pricingAdminDesc">平台加价按供应商报价计算；成交优惠从平台加价中扣减。</p></div><span id="pricingRevenue" class="tag">记录的平台服务费：€0</span></div>
+          <div class="pricing-admin-controls"><label id="baseMarkupLabel">基础加价 (%)<input id="baseMarkupInput" type="number" min="0" max="30" step="0.1" value="0" /></label><label id="conversionDiscountLabel">成交优惠（平台加价的 %）<input id="conversionDiscountInput" type="number" min="0" max="100" step="1" value="0" /></label><button id="savePricing" class="primary" type="button">保存定价规则</button></div>
+          <small id="pricingPreview">默认 0%。调整后只对新交易请求生效。</small><div id="pricingError" class="form-error"></div>
+        </section>
+        <section class="ai-strip">
+          <div class="ai-mark">AI</div><div class="ai-copy"><b id="aiTitle">智能匹配与小单快返助手</b><p id="aiStatus">根据品类、数量、交期、报价和补单能力，为双方整理匹配机会与下一步问题。</p></div><label class="ai-consent"><input id="aiConsent" type="checkbox" /><span id="aiConsentText">本次允许 AI 使用相关需求 / 供应参数及价格档位；不发送联系人、邮箱或照片</span></label><button id="runMatch" class="secondary" type="button">查找匹配</button>
+        </section>
+        <div id="aiResult" class="ai-result hidden" aria-live="polite"></div>
+        <nav class="market-tabs"><button id="marketTab" class="market-tab active" data-panel="market" type="button">市场机会</button><button id="mineTab" class="market-tab" data-panel="mine" type="button">我的发布</button><button id="ordersTab" class="market-tab" data-panel="orders" type="button">交易进度 <span id="marketOrderCount">0</span></button></nav>
+        <section id="marketPanel" class="market-panel"><div class="section-head"><div><h2 id="marketTitle">市场机会</h2><p id="marketDescription">真实供应和采购需求持续更新。</p></div><button id="createPrimary" class="primary" type="button">+ 新建</button></div><div id="marketGrid" class="card-grid"></div><div id="marketEmpty" class="empty hidden"></div></section>
+        <section id="minePanel" class="market-panel hidden"><div class="section-head"><div><h2 id="mineTitle">我的发布</h2><p id="mineDescription">管理你的需求、产品和供应信息。</p></div><button id="createSecondary" class="primary" type="button">+ 新建</button></div><div id="mineGrid" class="card-grid"></div><div id="mineEmpty" class="empty hidden"></div></section>
+        <section id="ordersPanel" class="market-panel hidden"><div class="section-head"><div><h2 id="ordersTitle">交易进度</h2><p id="ordersDescription">从买家发起到样品、生产和发货，双方共享关键节点。</p></div></div><div id="tradeOrders" class="orders-list"></div><div id="ordersEmpty" class="empty hidden">还没有交易记录。先发布需求并确认供应商报价。</div></section>
+        <footer class="site-footer"><span id="footerTitle">WEFTLINE · 欧洲买家与中国供应链的协作平台</span><span id="realPhotoNote">商品照片由企业实际上传，不用生成图替代。</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="demandDialog"><form id="demandForm" method="dialog"><button class="close" type="button" data-close>×</button><div class="kicker">BUYER DEMAND</div><h2 id="demandDialogTitle">发布采购需求</h2><label id="demandTitleLabel">需求标题<input id="demandTitle" maxlength="160" required placeholder="例如：轻量女式针织开衫" /></label><div class="two-col"><label id="demandCategoryLabel">品类<input id="demandCategory" required placeholder="针织 / 外套 / 裤装" /></label><label id="demandQtyLabel">目标数量（件）<input id="demandQty" type="number" min="1" required /></label></div><label id="demandSpecsLabel">面料、款式及关键要求<textarea id="demandSpec" rows="4" maxlength="3000" required></textarea></label><div class="two-col"><label id="demandDateLabel">目标交期<input id="demandDate" type="date" /></label><label id="demandPriceLabel">目标单价（选填）<input id="demandPrice" type="number" min="0" step="0.01" /></label></div><label id="demandCurrencyLabel">目标币种<select id="demandCurrency"><option>EUR</option><option>USD</option><option>CNY</option></select></label><label id="demandPhotoLabel">真实参考照片（选填）<input id="demandPhoto" type="file" accept="image/jpeg,image/png,image/webp" /><small>请上传企业有权使用的实拍款式或面料图片，最大 8 MB。</small></label><div id="demandError" class="form-error"></div><button id="demandSubmit" class="primary" type="submit">发布需求</button></form></dialog>
+  <dialog id="supplyDialog"><form id="supplyForm" method="dialog"><button class="close" type="button" data-close>×</button><div class="kicker">SUPPLIER CAPABILITY</div><h2 id="supplyDialogTitle">发布产品与供应能力</h2><label id="supplyTitleLabel">产品名称<input id="supplyTitle" maxlength="160" required /></label><div class="two-col"><label id="supplyCategoryLabel">品类<input id="supplyCategory" required /></label><label id="supplyMoqLabel">起订量（件）<input id="supplyMoq" type="number" min="1" required /></label></div><label id="supplySpecsLabel">材料、规格与工艺<textarea id="supplySpec" rows="4" maxlength="3000" required></textarea></label><div class="two-col"><label id="supplyPriceLabel">参考单价<input id="supplyPrice" type="number" min="0" step="0.01" /></label><label id="supplyCurrencyLabel">币种<select id="supplyCurrency"><option>EUR</option><option>USD</option><option>CNY</option></select></label></div><div class="two-col"><label id="supplyLeadLabel">生产交期（天）<input id="supplyLead" type="number" min="1" /></label><label id="supplyReorderLabel">补单交期（天）<input id="supplyReorder" type="number" min="1" /></label></div><label id="supplyCapacityLabel">月产能（件，选填）<input id="supplyCapacity" type="number" min="1" /></label><label id="supplyPhotoLabel">真实产品照片<input id="supplyPhoto" type="file" accept="image/jpeg,image/png,image/webp" required /><small>上传产品实拍图或由贵司授权使用的样衣图，最大 8 MB。</small></label><div id="supplyError" class="form-error"></div><button id="supplySubmit" class="primary" type="submit">发布供应</button></form></dialog>
+  <dialog id="responseDialog"><form id="responseForm" method="dialog"><button class="close" type="button" data-close>×</button><div class="kicker">SUPPLIER RESPONSE</div><h2 id="responseHeading">响应采购需求</h2><input id="responseDemandId" type="hidden" /><label id="responsePriceLabel">报价单价<input id="responsePrice" type="number" min="0" step="0.01" required /></label><label id="responseCurrencyLabel">币种<select id="responseCurrency"><option>EUR</option><option>USD</option><option>CNY</option></select></label><div class="two-col"><label id="responseMoqLabel">最低起订量（件）<input id="responseMoq" type="number" min="1" required /></label><label id="responseLeadLabel">生产交期（天）<input id="responseLead" type="number" min="1" required /></label></div><label id="responseReorderLabel">补单交期（天）<input id="responseReorder" type="number" min="1" /></label><label id="responseTermsLabel">交付 / 付款条件<textarea id="responseTerms" rows="3" maxlength="1200"></textarea></label><div id="responseError" class="form-error"></div><button id="responseSubmit" class="primary" type="submit">提交供应方案</button></form></dialog>
+  <dialog id="orderDialog"><form id="orderForm" method="dialog"><button class="close" type="button" data-close>×</button><div class="kicker">TRADE REQUEST</div><h2 id="orderDialogTitle">确认交易请求</h2><input id="orderDemandId" type="hidden" /><input id="orderResponseId" type="hidden" /><label id="orderQtyLabel">数量（件）<input id="orderQuantity" type="number" min="1" required /></label><label id="orderTermsLabel">交付条件<textarea id="orderTerms" rows="3" maxlength="1200" placeholder="例如 FOB Shanghai / DDP Germany，分批交付时间"></textarea></label><p id="orderDisclaimer" class="fine-print">这会创建双方可见的交易请求。正式采购订单、付款安排和合规文件仍需由双方确认。</p><div id="orderError" class="form-error"></div><button id="orderSubmit" class="primary" type="submit">发起交易请求</button></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="pilot-config.js"></script>
+  <script type="module" src="marketplace.js"></script>
+</body>
+</html>
+
