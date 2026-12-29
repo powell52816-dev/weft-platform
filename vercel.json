@@ -1,5 +1,21 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/demo",
+      "permanent": true
+    },
+    {
+      "source": "/marketplace",
+      "destination": "/demo",
+      "permanent": true
+    },
+    {
+      "source": "/marketplace.html",
+      "destination": "/demo",
+      "permanent": true
+    }
+  ]
 }
-
