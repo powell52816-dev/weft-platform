@@ -1,8 +1,8 @@
 {
   "name": "WEFTLINE Fashion Supply Chain",
   "short_name": "WEFTLINE",
-  "description": "European fashion buyers and apparel suppliers, with AI-assisted matching and fast reorder workflows.",
-  "start_url": "/marketplace",
+  "description": "Interactive, no-login WEFTLINE marketplace demo with isolated sample data.",
+  "start_url": "/demo",
   "display": "standalone",
   "background_color": "#f7f8f5",
   "theme_color": "#172923",
