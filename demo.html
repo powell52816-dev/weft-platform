@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#173128" />
+  <meta name="description" content="WEFTLINE buyer and supplier workflow demo with isolated sample data." />
+  <title>WEFTLINE · Interactive demo</title>
+  <link rel="icon" href="icon.svg" />
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/demo"><span>W</span><b>WEFTLINE</b></a><div class="top-actions"><span class="demo-pill">演示环境 · 隔离数据</span></div></header>
+  <main class="shell">
+    <section class="hero"><div class="eyebrow">AI-ASSISTED B2B FASHION SOURCING</div><h1>从采购需求到<br><em>小单快返</em></h1><p>体验买家发布需求、供应商报价、匹配分析和交易跟进。无需账号，所有改动只保存在当前浏览器。</p><div class="role-switch" role="group" aria-label="切换演示角色"><button class="active" data-role="buyer">买家视角</button><button data-role="supplier">供应商视角</button></div><div class="hero-note">访客免登录 · 示例企业和报价 · 不会触达真实公司或订单</div></section>
+    <section class="workspace">
+      <div class="workspace-head"><div><div class="eyebrow">WEFTLINE MARKETPLACE · DEMO</div><h2 id="workspaceTitle">买家工作台</h2></div><button id="resetDemo" class="quiet">重置演示</button></div>
+      <div class="notice"><b>隔离演示数据</b><span>此页面不连接真实账户、供应商报价或生产订单。提交内容仅保存在这台设备的浏览器中。</span></div>
+      <section id="buyerActions" class="actions"><div class="section-title"><div><h3>采购需求</h3><p>发布需求后，查看演示供应方案和匹配分析。</p></div><button class="primary" id="newDemand">+ 发布需求</button></div><div id="demandList" class="cards"></div></section>
+      <section id="supplierActions" class="actions hidden"><div class="section-title"><div><h3>开放采购需求</h3><p>选择一条需求，提交本地演示报价。</p></div></div><div id="supplierDemandList" class="cards"></div></section>
+      <section class="actions"><div class="section-title"><div><h3>AI 匹配流程预览</h3><p>演示评分综合品类、数量与起订量、价格、交期和补单速度。当前使用本地规则评分，不连接真实 AI 服务。</p></div><button id="runMatch" class="secondary">运行匹配分析</button></div><div id="matchResults" class="match-results"><span class="muted">运行分析后显示推荐结果和需确认事项。</span></div></section>
+      <section class="actions"><div class="section-title"><div><h3>交易进度</h3><p>确认意向后创建演示交易请求，并切换角色体验双方协作。</p></div></div><div id="orderList" class="orders"></div></section>
+      <footer>WEFTLINE · 本地演示，不构成真实报价、订单或交易承诺。</footer>
+    </section>
+  </main>
+  <dialog id="demandDialog"><form id="demandForm"><button class="close" type="button" data-close>×</button><div class="eyebrow">BUYER DEMAND</div><h2>发布采购需求</h2><label>需求标题<input name="title" required maxlength="100" value="轻量女式针织开衫" /></label><div class="two"><label>品类<input name="category" required value="针织女装" /></label><label>目标数量（件）<input name="quantity" type="number" min="1" required value="600" /></label></div><label>规格与要求<textarea name="specs" rows="3" required>棉混纺，柔软手感，适合秋季系列；支持小单试单及快速补单。</textarea></label><div class="two"><label>目标单价（EUR）<input name="price" type="number" step="0.01" min="0" value="8" /></label><label>目标交期（天）<input name="days" type="number" min="1" value="45" /></label></div><button class="primary" type="submit">发布演示需求</button></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="demo.js"></script>
+</body>
+</html>
+
