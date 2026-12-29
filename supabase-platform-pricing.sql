@@ -41,10 +41,10 @@ begin
     raise exception 'WEFTLINE platform administrator required';
   end if;
   if p_base_markup_rate is null or p_base_markup_rate < 0 or p_base_markup_rate > 0.30 then
-    raise exception 'Base markup must be between 0% and 30%';
+    raise exception 'Base markup must be between 0 and 30 percent';
   end if;
   if p_conversion_discount_rate is null or p_conversion_discount_rate < 0 or p_conversion_discount_rate > 1 then
-    raise exception 'Conversion discount must be between 0% and 100% of platform markup';
+    raise exception 'Conversion discount must be between 0 and 100 percent of platform markup';
   end if;
   update public.pilot_platform_pricing set
     base_markup_rate=p_base_markup_rate,
